@@ -192,14 +192,14 @@ export const AdminPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F8FAFC] min-h-screen py-8 sm:py-10">
+    <div className="bg-[#070B14] min-h-screen py-8 sm:py-10 text-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#B45309]">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800]">
               ShopKart Command Center
             </p>
-            <h1 className="font-display text-3xl font-extrabold text-[#0B1120]">
+            <h1 className="font-display text-3xl font-extrabold text-white">
               Admin Dashboard
             </h1>
           </div>
@@ -216,8 +216,8 @@ export const AdminPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeTab === tab.id
-                    ? 'bg-[#0B1120] text-[#F5B800] shadow-sm'
-                    : 'bg-white border border-slate-200 text-[#0F172A] hover:border-[#F5B800]'
+                    ? 'bg-[#F5B800] text-[#0B1120] font-extrabold shadow-sm'
+                    : 'bg-[#111C33] border border-white/10 text-slate-200 hover:border-[#F5B800]'
                 }`}
               >
                 {tab.label}
@@ -240,30 +240,30 @@ export const AdminPage: React.FC = () => {
               value: orders.length.toString(),
               delta: `${orders.filter((o) => o.status !== 'Delivered').length} active shipments`,
               icon: ShoppingCart,
-              accent: 'bg-[#0B1120] text-[#F5B800]',
+              accent: 'bg-white/10 text-[#F5B800]',
             },
             {
               label: 'Total Customers',
               value: users.length.toString(),
               delta: `${users.filter((u) => u.status === 'Active').length} active accounts`,
               icon: Users,
-              accent: 'bg-[#111C33] text-white',
+              accent: 'bg-[#2563EB]/20 text-blue-300',
             },
             {
               label: 'Catalog SKUs',
               value: products.length.toString(),
               delta: `${categories.length} departments live`,
               icon: Package,
-              accent: 'bg-[#10B981]/10 text-[#10B981]',
+              accent: 'bg-[#10B981]/15 text-[#10B981]',
             },
           ].map((kpi) => (
             <div
               key={kpi.label}
-              className="rounded-2xl bg-white border border-slate-200 p-5 flex items-start justify-between gap-4 shadow-xs"
+              className="rounded-2xl bg-[#111C33] border border-white/10 p-5 flex items-start justify-between gap-4 shadow-xl"
             >
               <div>
-                <p className="text-xs font-semibold text-slate-500">{kpi.label}</p>
-                <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1120] mt-1">
+                <p className="text-xs font-semibold text-slate-400">{kpi.label}</p>
+                <p className="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">
                   {kpi.value}
                 </p>
                 <p className="text-[11px] font-bold text-[#10B981] mt-1">{kpi.delta}</p>
@@ -277,15 +277,15 @@ export const AdminPage: React.FC = () => {
 
         {activeTab === 'overview' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 rounded-3xl bg-white border border-slate-200 p-6 space-y-6">
+            <div className="lg:col-span-7 rounded-3xl bg-[#111C33] border border-white/10 p-6 space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="font-display text-lg font-bold text-[#0B1120]">
+                  <h2 className="font-display text-lg font-bold text-white">
                     Monthly Revenue Velocity
                   </h2>
-                  <p className="text-xs text-slate-500">Sales performance across 2026 H2</p>
+                  <p className="text-xs text-slate-400">Sales performance across 2026 H2</p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#10B981] bg-[#10B981]/10 px-2.5 py-1 rounded-full">
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#10B981] bg-[#10B981]/15 px-2.5 py-1 rounded-full">
                   <TrendingUp className="w-3.5 h-3.5" />
                   +24.2%
                 </span>
@@ -300,39 +300,39 @@ export const AdminPage: React.FC = () => {
                   { month: 'Dec', pct: 100, val: '$41.9k' },
                 ].map((bar) => (
                   <div key={bar.month} className="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
-                    <span className="text-[11px] font-bold text-[#0B1120] opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="text-[11px] font-bold text-[#F5B800] opacity-0 group-hover:opacity-100 transition-opacity">
                       {bar.val}
                     </span>
                     <div
-                      className="w-full max-w-[46px] rounded-t-xl bg-[#0B1120] group-hover:bg-[#F5B800] transition-colors"
+                      className="w-full max-w-[46px] rounded-t-xl bg-white/15 group-hover:bg-[#F5B800] transition-colors"
                       style={{ height: `${bar.pct}%` }}
                     />
-                    <span className="text-xs font-semibold text-slate-500">{bar.month}</span>
+                    <span className="text-xs font-semibold text-slate-400">{bar.month}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-3xl bg-white border border-slate-200 p-6 space-y-4">
+            <div className="lg:col-span-5 rounded-3xl bg-[#111C33] border border-white/10 p-6 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-lg font-bold text-[#0B1120]">Recent Orders</h2>
+                <h2 className="font-display text-lg font-bold text-white">Recent Orders</h2>
                 <button
                   onClick={() => setActiveTab('orders')}
-                  className="text-xs font-bold text-[#B45309] hover:underline cursor-pointer"
+                  className="text-xs font-bold text-[#F5B800] hover:underline cursor-pointer"
                 >
                   Manage All
                 </button>
               </div>
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-white/10">
                 {orders.slice(0, 4).map((o) => (
                   <div key={o.id} className="py-3 flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-sm font-bold text-[#0B1120]">{o.customerName}</p>
-                      <p className="text-xs font-mono text-slate-500">{o.id}</p>
+                      <p className="text-sm font-bold text-white">{o.customerName}</p>
+                      <p className="text-xs font-mono text-slate-400">{o.id}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm font-bold text-[#0B1120]">${o.total.toFixed(2)}</p>
-                      <span className="text-[11px] font-bold text-[#B45309]">{o.status}</span>
+                      <p className="text-sm font-bold text-white">${o.total.toFixed(2)}</p>
+                      <span className="text-[11px] font-bold text-[#F5B800]">{o.status}</span>
                     </div>
                   </div>
                 ))}
@@ -342,11 +342,11 @@ export const AdminPage: React.FC = () => {
         )}
 
         {activeTab === 'products' && (
-          <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden">
-            <div className="p-6 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <div className="rounded-3xl bg-[#111C33] border border-white/10 overflow-hidden">
+            <div className="p-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h2 className="font-display text-lg font-bold text-[#0B1120]">Manage Products</h2>
-                <p className="text-xs text-slate-500">Add, edit, or delete storefront inventory.</p>
+                <h2 className="font-display text-lg font-bold text-white">Manage Products</h2>
+                <p className="text-xs text-slate-400">Add, edit, or delete storefront inventory.</p>
               </div>
               <button
                 onClick={openNewProductModal}
@@ -359,7 +359,7 @@ export const AdminPage: React.FC = () => {
 
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
-                <thead className="bg-[#F8FAFC] border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <thead className="bg-[#0B1120] border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
                   <tr>
                     <th className="py-3.5 px-6">Product</th>
                     <th className="py-3.5 px-4">Category</th>
@@ -368,33 +368,33 @@ export const AdminPage: React.FC = () => {
                     <th className="py-3.5 px-6 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
+                <tbody className="divide-y divide-white/10 text-sm">
                   {products.map((p) => (
-                    <tr key={p.id} className="hover:bg-[#F8FAFC]">
+                    <tr key={p.id} className="hover:bg-white/5">
                       <td className="py-3.5 px-6">
                         <div className="flex items-center gap-3">
                           <img
                             src={p.images[0]}
                             alt={p.name}
-                            className="w-11 h-11 rounded-xl object-cover bg-[#F8FAFC] border border-slate-200/70"
+                            className="w-11 h-11 rounded-xl object-cover bg-slate-100 border border-white/15"
                           />
                           <div>
-                            <p className="font-bold text-[#0B1120]">{p.name}</p>
-                            <p className="text-xs text-slate-500">{p.brand}</p>
+                            <p className="font-bold text-white">{p.name}</p>
+                            <p className="text-xs text-slate-400">{p.brand}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-slate-600">{p.categoryName}</td>
-                      <td className="py-3.5 px-4 font-bold text-[#0B1120]">
+                      <td className="py-3.5 px-4 text-slate-300">{p.categoryName}</td>
+                      <td className="py-3.5 px-4 font-bold text-white">
                         ${p.price}{' '}
                         {p.discountPercent > 0 && (
-                          <span className="text-[11px] text-[#B45309] ml-1">
+                          <span className="text-[11px] text-[#F5B800] ml-1">
                             (-{p.discountPercent}%)
                           </span>
                         )}
                       </td>
                       <td className="py-3.5 px-4">
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#10B981]/10 text-[#10B981] text-xs font-bold">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#10B981]/15 text-[#10B981] text-xs font-bold">
                           {p.stock} units
                         </span>
                       </td>
@@ -402,14 +402,14 @@ export const AdminPage: React.FC = () => {
                         <div className="inline-flex items-center gap-1.5">
                           <button
                             onClick={() => openEditProductModal(p)}
-                            className="p-2 rounded-lg border border-slate-200 text-slate-600 hover:text-[#0B1120] hover:border-[#F5B800] cursor-pointer"
+                            className="p-2 rounded-lg border border-white/15 bg-[#0B1120] text-slate-300 hover:text-[#F5B800] hover:border-[#F5B800] cursor-pointer"
                             aria-label="Edit product"
                           >
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => deleteProduct(p.id)}
-                            className="p-2 rounded-lg border border-slate-200 text-slate-600 hover:text-rose-600 hover:border-rose-300 cursor-pointer"
+                            className="p-2 rounded-lg border border-white/15 bg-[#0B1120] text-slate-300 hover:text-rose-400 hover:border-rose-400 cursor-pointer"
                             aria-label="Delete product"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -425,11 +425,11 @@ export const AdminPage: React.FC = () => {
         )}
 
         {activeTab === 'categories' && (
-          <div className="rounded-3xl bg-white border border-slate-200 p-6 space-y-6">
+          <div className="rounded-3xl bg-[#111C33] border border-white/10 p-6 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h2 className="font-display text-lg font-bold text-[#0B1120]">Manage Categories</h2>
-                <p className="text-xs text-slate-500">Organize storefront departments.</p>
+                <h2 className="font-display text-lg font-bold text-white">Manage Categories</h2>
+                <p className="text-xs text-slate-400">Organize storefront departments.</p>
               </div>
               <button
                 onClick={openNewCatModal}
@@ -444,33 +444,33 @@ export const AdminPage: React.FC = () => {
               {categories.map((cat) => (
                 <div
                   key={cat.id}
-                  className="rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-4"
+                  className="rounded-2xl bg-[#0B1120] border border-white/10 p-4 flex flex-col justify-between gap-4"
                 >
                   <div className="flex items-center gap-3">
                     <img
                       src={cat.image}
                       alt={cat.name}
-                      className="w-12 h-12 rounded-xl object-cover bg-[#F8FAFC] border border-slate-200"
+                      className="w-12 h-12 rounded-xl object-cover bg-slate-100 border border-white/15"
                     />
                     <div className="min-w-0">
-                      <p className="font-bold text-sm text-[#0B1120] truncate">{cat.name}</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="font-bold text-sm text-white truncate">{cat.name}</p>
+                      <p className="text-xs text-slate-400">
                         {products.filter((p) => p.categoryId === cat.id).length} products
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                    <span className="text-[11px] text-[#B45309] font-bold">{cat.accentTag}</span>
+                  <div className="flex items-center justify-between pt-2 border-t border-white/10">
+                    <span className="text-[11px] text-[#F5B800] font-bold">{cat.accentTag}</span>
                     <div className="flex gap-1">
                       <button
                         onClick={() => openEditCatModal(cat)}
-                        className="p-1.5 rounded-lg text-slate-500 hover:text-[#0B1120] hover:bg-[#F5B800]/20 cursor-pointer"
+                        className="p-1.5 rounded-lg text-slate-300 hover:text-[#F5B800] hover:bg-white/10 cursor-pointer"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => deleteCategory(cat.id)}
-                        className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                        className="p-1.5 rounded-lg text-slate-300 hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -483,16 +483,16 @@ export const AdminPage: React.FC = () => {
         )}
 
         {activeTab === 'orders' && (
-          <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden">
-            <div className="p-6 border-b border-slate-200">
-              <h2 className="font-display text-lg font-bold text-[#0B1120]">Manage Orders</h2>
-              <p className="text-xs text-slate-500">
+          <div className="rounded-3xl bg-[#111C33] border border-white/10 overflow-hidden">
+            <div className="p-6 border-b border-white/10">
+              <h2 className="font-display text-lg font-bold text-white">Manage Orders</h2>
+              <p className="text-xs text-slate-400">
                 Update fulfillment statuses—changes sync live with customer Order Tracking.
               </p>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
-                <thead className="bg-[#F8FAFC] border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <thead className="bg-[#0B1120] border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
                   <tr>
                     <th className="py-3.5 px-6">Order ID</th>
                     <th className="py-3.5 px-4">Customer</th>
@@ -501,16 +501,16 @@ export const AdminPage: React.FC = () => {
                     <th className="py-3.5 px-6">Fulfillment Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
+                <tbody className="divide-y divide-white/10 text-sm">
                   {orders.map((order) => (
-                    <tr key={order.id} className="hover:bg-[#F8FAFC]">
-                      <td className="py-4 px-6 font-mono font-bold text-[#0B1120]">{order.id}</td>
+                    <tr key={order.id} className="hover:bg-white/5">
+                      <td className="py-4 px-6 font-mono font-bold text-[#F5B800]">{order.id}</td>
                       <td className="py-4 px-4">
-                        <p className="font-bold text-[#0B1120]">{order.customerName}</p>
-                        <p className="text-xs text-slate-500">{order.customerEmail}</p>
+                        <p className="font-bold text-white">{order.customerName}</p>
+                        <p className="text-xs text-slate-400">{order.customerEmail}</p>
                       </td>
-                      <td className="py-4 px-4 text-slate-600">{order.createdAt}</td>
-                      <td className="py-4 px-4 font-bold text-[#0B1120]">
+                      <td className="py-4 px-4 text-slate-300">{order.createdAt}</td>
+                      <td className="py-4 px-4 font-bold text-white">
                         ${order.total.toFixed(2)}
                       </td>
                       <td className="py-4 px-6">
@@ -519,7 +519,7 @@ export const AdminPage: React.FC = () => {
                           onChange={(e) =>
                             updateOrderStatus(order.id, e.target.value as OrderStatus)
                           }
-                          className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-[#0B1120] focus:outline-none focus:border-[#F5B800] cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl border border-white/15 bg-[#0B1120] text-xs font-bold text-white focus:outline-none focus:border-[#F5B800] cursor-pointer"
                         >
                           {[
                             'Order Placed',
@@ -544,14 +544,14 @@ export const AdminPage: React.FC = () => {
         )}
 
         {activeTab === 'customers' && (
-          <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden">
-            <div className="p-6 border-b border-slate-200">
-              <h2 className="font-display text-lg font-bold text-[#0B1120]">Manage Customers</h2>
-              <p className="text-xs text-slate-500">Customer directory, order volume, and status.</p>
+          <div className="rounded-3xl bg-[#111C33] border border-white/10 overflow-hidden">
+            <div className="p-6 border-b border-white/10">
+              <h2 className="font-display text-lg font-bold text-white">Manage Customers</h2>
+              <p className="text-xs text-slate-400">Customer directory, order volume, and status.</p>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
-                <thead className="bg-[#F8FAFC] border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <thead className="bg-[#0B1120] border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
                   <tr>
                     <th className="py-3.5 px-6">Customer</th>
                     <th className="py-3.5 px-4">Phone</th>
@@ -560,7 +560,7 @@ export const AdminPage: React.FC = () => {
                     <th className="py-3.5 px-6 text-right">Account Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
+                <tbody className="divide-y divide-white/10 text-sm">
                   {users.map((u) => {
                     const userOrds = orders.filter(
                       (o) =>
@@ -569,21 +569,21 @@ export const AdminPage: React.FC = () => {
                     );
                     const spent = userOrds.reduce((s, o) => s + o.total, 0);
                     return (
-                      <tr key={u.id} className="hover:bg-[#F8FAFC]">
+                      <tr key={u.id} className="hover:bg-white/5">
                         <td className="py-4 px-6">
-                          <p className="font-bold text-[#0B1120]">{u.name}</p>
-                          <p className="text-xs text-slate-500">{u.email}</p>
+                          <p className="font-bold text-white">{u.name}</p>
+                          <p className="text-xs text-slate-400">{u.email}</p>
                         </td>
-                        <td className="py-4 px-4 text-slate-600">{u.phone}</td>
+                        <td className="py-4 px-4 text-slate-300">{u.phone}</td>
                         <td className="py-4 px-4 font-semibold">{userOrds.length}</td>
-                        <td className="py-4 px-4 font-bold text-[#0B1120]">${spent.toFixed(2)}</td>
+                        <td className="py-4 px-4 font-bold text-white">${spent.toFixed(2)}</td>
                         <td className="py-4 px-6 text-right">
                           <button
                             onClick={() => toggleUserStatus(u.id)}
                             className={`px-3 py-1 rounded-full text-xs font-bold cursor-pointer ${
                               u.status === 'Active'
-                                ? 'bg-[#10B981]/10 text-[#10B981]'
-                                : 'bg-slate-200 text-slate-600'
+                                ? 'bg-[#10B981]/15 text-[#10B981]'
+                                : 'bg-white/10 text-slate-400'
                             }`}
                           >
                             {u.status}
@@ -600,15 +600,15 @@ export const AdminPage: React.FC = () => {
       </div>
 
       {productModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1120]/65 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+          <div className="w-full max-w-lg rounded-3xl bg-[#111C33] border border-white/15 p-6 sm:p-7 shadow-2xl space-y-5 text-white">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-lg font-bold text-[#0B1120]">
+              <h3 className="font-display text-lg font-bold">
                 {editingProduct ? 'Edit Product' : 'Add New Product'}
               </h3>
               <button
                 onClick={() => setProductModalOpen(false)}
-                className="p-2 rounded-full hover:bg-[#F8FAFC] cursor-pointer"
+                className="p-2 rounded-full hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -616,7 +616,7 @@ export const AdminPage: React.FC = () => {
 
             <form onSubmit={handleSaveProduct} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Product Name
                 </label>
                 <input
@@ -624,27 +624,27 @@ export const AdminPage: React.FC = () => {
                   required
                   value={pName}
                   onChange={(e) => setPName(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white focus:outline-none focus:border-[#F5B800]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Brand</label>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Brand</label>
                   <input
                     type="text"
                     required
                     value={pBrand}
                     onChange={(e) => setPBrand(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                    className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white focus:outline-none focus:border-[#F5B800]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Category</label>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Category</label>
                   <select
                     value={pCategoryId}
                     onChange={(e) => setPCategoryId(e.target.value as CategoryId)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                    className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white focus:outline-none focus:border-[#F5B800]"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -657,7 +657,7 @@ export const AdminPage: React.FC = () => {
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">
                     Price ($)
                   </label>
                   <input
@@ -666,11 +666,11 @@ export const AdminPage: React.FC = () => {
                     required
                     value={pPrice}
                     onChange={(e) => setPPrice(Number(e.target.value))}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                    className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white focus:outline-none focus:border-[#F5B800]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">
                     Original ($)
                   </label>
                   <input
@@ -679,30 +679,30 @@ export const AdminPage: React.FC = () => {
                     required
                     value={pOrigPrice}
                     onChange={(e) => setPOrigPrice(Number(e.target.value))}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                    className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white focus:outline-none focus:border-[#F5B800]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Stock</label>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Stock</label>
                   <input
                     type="number"
                     min={0}
                     required
                     value={pStock}
                     onChange={(e) => setPStock(Number(e.target.value))}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                    className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white focus:outline-none focus:border-[#F5B800]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Studio Visual
                 </label>
                 <select
                   value={pImage}
                   onChange={(e) => setPImage(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white focus:outline-none focus:border-[#F5B800]"
                 >
                   {IMAGE_CHOICES.map((img) => (
                     <option key={img.value} value={img.value}>
@@ -713,7 +713,7 @@ export const AdminPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Description
                 </label>
                 <textarea
@@ -721,7 +721,7 @@ export const AdminPage: React.FC = () => {
                   required
                   value={pDesc}
                   onChange={(e) => setPDesc(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white focus:outline-none focus:border-[#F5B800]"
                 />
               </div>
 
@@ -729,7 +729,7 @@ export const AdminPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setProductModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-white/15 text-xs font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -746,22 +746,22 @@ export const AdminPage: React.FC = () => {
       )}
 
       {catModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1120]/65 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl bg-white border border-slate-200 p-6 shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-3xl bg-[#111C33] border border-white/15 p-6 shadow-2xl space-y-5 text-white">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-lg font-bold text-[#0B1120]">
+              <h3 className="font-display text-lg font-bold">
                 {editingCat ? 'Edit Category' : 'New Category'}
               </h3>
               <button
                 onClick={() => setCatModalOpen(false)}
-                className="p-2 rounded-full hover:bg-[#F8FAFC] cursor-pointer"
+                className="p-2 rounded-full hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handleSaveCategory} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Category Name
                 </label>
                 <input
@@ -769,25 +769,25 @@ export const AdminPage: React.FC = () => {
                   required
                   value={cName}
                   onChange={(e) => setCName(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white focus:outline-none focus:border-[#F5B800]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">Tagline</label>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Tagline</label>
                 <input
                   type="text"
                   required
                   value={cTag}
                   onChange={(e) => setCTag(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white focus:outline-none focus:border-[#F5B800]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">Visual</label>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Visual</label>
                 <select
                   value={cImage}
                   onChange={(e) => setCImage(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white focus:outline-none focus:border-[#F5B800]"
                 >
                   {IMAGE_CHOICES.map((img) => (
                     <option key={img.value} value={img.value}>
@@ -797,7 +797,7 @@ export const AdminPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Description
                 </label>
                 <textarea
@@ -805,14 +805,14 @@ export const AdminPage: React.FC = () => {
                   required
                   value={cDesc}
                   onChange={(e) => setCDesc(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white focus:outline-none focus:border-[#F5B800]"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setCatModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-white/15 text-xs font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
