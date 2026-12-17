@@ -20,15 +20,15 @@ export const OffersPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F8FAFC] min-h-screen">
-      <div className="bg-gradient-to-br from-[#070B14] via-[#0F182D] to-[#1A2B4B] text-white py-14 sm:py-16 relative overflow-hidden">
+    <div className="bg-[#070B14] min-h-screen text-slate-100">
+      <div className="bg-gradient-to-br from-[#070B14] via-[#0F182D] to-[#1A2B4B] py-14 sm:py-16 relative overflow-hidden border-b border-white/10">
         <div className="absolute right-0 top-0 w-96 h-96 bg-[#F5B800]/15 blur-3xl rounded-full pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5B800]/15 border border-[#F5B800]/40 text-[#F5B800] text-xs font-bold mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>ShopKart Savings Event</span>
           </div>
-          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
+          <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
             Special Offers & Flash Deals
           </h1>
           <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-2xl">
@@ -40,7 +40,7 @@ export const OffersPage: React.FC = () => {
             {Object.entries(PROMO_CODES).map(([code, details]) => (
               <div
                 key={code}
-                className="rounded-2xl bg-white/10 border border-white/15 p-5 flex items-center justify-between gap-4 backdrop-blur-sm"
+                className="rounded-2xl bg-[#111C33]/90 border border-white/15 p-5 flex items-center justify-between gap-4 backdrop-blur-sm"
               >
                 <div>
                   <div className="flex items-center gap-2 text-[#F5B800] font-mono text-base font-bold">
@@ -70,7 +70,7 @@ export const OffersPage: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <h2 className="font-display text-2xl font-extrabold text-[#0B1120] mb-8">
+        <h2 className="font-display text-2xl font-extrabold text-white mb-8">
           Top Marked-Down Products ({discountedProducts.length})
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">

@@ -4,15 +4,15 @@ import { Award, Globe, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
 
 export const AboutPage: React.FC = () => {
   return (
-    <div className="bg-[#F8FAFC]">
-      <section className="bg-gradient-to-br from-[#070B14] via-[#0F182D] to-[#1A2B4B] text-white py-16 sm:py-20">
+    <div className="bg-[#070B14] text-slate-100">
+      <section className="bg-gradient-to-br from-[#070B14] via-[#0F182D] to-[#1A2B4B] py-16 sm:py-20 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5B800]/15 border border-[#F5B800]/40 text-[#F5B800] text-xs font-bold">
               <Sparkles className="w-3.5 h-3.5" />
               About ShopKart
             </span>
-            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
               Built for Discerning Shoppers Who Value{' '}
               <span className="text-[#F5B800]">Design & Trust.</span>
             </h1>
@@ -30,11 +30,13 @@ export const AboutPage: React.FC = () => {
             </Link>
           </div>
           <div className="lg:col-span-6">
-            <img
-              src="/images/hero-banner.jpg"
-              alt="ShopKart curated product design"
-              className="rounded-3xl border-2 border-[#F5B800] shadow-2xl w-full object-cover"
-            />
+            <div className="aspect-[16/9] rounded-3xl border-2 border-[#F5B800] overflow-hidden shadow-2xl bg-slate-100">
+              <img
+                src="/images/hero-banner.jpg"
+                alt="ShopKart curated product design"
+                className="w-full h-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -57,12 +59,12 @@ export const AboutPage: React.FC = () => {
             desc: 'Shop with confidence backed by our 30-day open-box returns and 24-month warranty.',
           },
         ].map((card) => (
-          <div key={card.title} className="rounded-3xl bg-white border border-slate-200 p-7 space-y-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#0B1120] text-[#F5B800] flex items-center justify-center">
+          <div key={card.title} className="rounded-3xl bg-[#111C33] border border-white/10 p-7 space-y-3">
+            <div className="w-11 h-11 rounded-2xl bg-[#0B1120] border border-[#F5B800]/30 text-[#F5B800] flex items-center justify-center">
               <card.icon className="w-5 h-5" />
             </div>
-            <h2 className="font-display text-lg font-bold text-[#0B1120]">{card.title}</h2>
-            <p className="text-sm text-slate-600 leading-relaxed">{card.desc}</p>
+            <h2 className="font-display text-lg font-bold text-white">{card.title}</h2>
+            <p className="text-sm text-slate-300 leading-relaxed">{card.desc}</p>
           </div>
         ))}
       </section>

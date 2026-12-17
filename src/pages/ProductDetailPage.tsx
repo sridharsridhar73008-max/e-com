@@ -52,9 +52,9 @@ export const ProductDetailPage: React.FC = () => {
 
   if (!product) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-24 text-center">
-        <h1 className="font-display text-2xl font-bold text-[#0B1120]">Product Not Found</h1>
-        <p className="text-sm text-slate-500 mt-2">This item may have been removed from the catalog.</p>
+      <div className="max-w-7xl mx-auto px-4 py-24 text-center text-white">
+        <h1 className="font-display text-2xl font-bold">Product Not Found</h1>
+        <p className="text-sm text-slate-400 mt-2">This item may have been removed from the catalog.</p>
         <Link
           to="/shop"
           className="inline-block mt-6 px-6 py-3 rounded-full bg-[#F5B800] text-[#0B1120] text-sm font-extrabold"
@@ -104,24 +104,24 @@ export const ProductDetailPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F8FAFC]">
+    <div className="bg-[#070B14] text-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <nav className="flex items-center gap-2 text-xs text-slate-500 mb-8">
-          <Link to="/" className="hover:text-[#0B1120]">
+        <nav className="flex items-center gap-2 text-xs text-slate-400 mb-8">
+          <Link to="/" className="hover:text-[#F5B800]">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link to={`/shop?category=${product.categoryId}`} className="hover:text-[#0B1120]">
+          <Link to={`/shop?category=${product.categoryId}`} className="hover:text-[#F5B800]">
             {product.categoryName}
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#0B1120] font-semibold truncate">{product.name}</span>
+          <span className="text-white font-semibold truncate">{product.name}</span>
         </nav>
 
-        <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 lg:p-10 shadow-xs">
+        <div className="rounded-3xl bg-[#111C33] border border-white/10 p-6 sm:p-8 lg:p-10 shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             <div className="lg:col-span-6 space-y-4">
-              <div className="relative aspect-square rounded-3xl bg-[#F8FAFC] border border-slate-200/80 overflow-hidden group">
+              <div className="relative aspect-square rounded-3xl bg-slate-100 border border-white/15 overflow-hidden group">
                 <img
                   src={product.images[activeImage] || product.images[0]}
                   alt={product.name}
@@ -140,10 +140,10 @@ export const ProductDetailPage: React.FC = () => {
                     <button
                       key={`${img}-${idx}`}
                       onClick={() => setActiveImage(idx)}
-                      className={`w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer bg-[#F8FAFC] ${
+                      className={`w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer bg-slate-100 ${
                         activeImage === idx
                           ? 'border-[#F5B800] ring-2 ring-[#F5B800]/30'
-                          : 'border-slate-200 opacity-75 hover:opacity-100'
+                          : 'border-white/15 opacity-70 hover:opacity-100'
                       }`}
                     >
                       <img src={img} alt="" className="w-full h-full object-cover" />
@@ -156,21 +156,21 @@ export const ProductDetailPage: React.FC = () => {
             <div className="lg:col-span-6 flex flex-col gap-6">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#1B2B4B]">
+                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800]">
                     {product.brand}
                   </span>
                   <span
                     className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
                       product.stock > 10
-                        ? 'bg-[#10B981]/10 text-[#10B981]'
-                        : 'bg-[#F5B800]/20 text-[#92400E]'
+                        ? 'bg-[#10B981]/15 text-[#10B981]'
+                        : 'bg-[#F5B800]/20 text-[#F5B800]'
                     }`}
                   >
                     {product.stock > 10 ? 'In Stock · Ready to Ship' : `Only ${product.stock} left`}
                   </span>
                 </div>
 
-                <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1120] tracking-tight">
+                <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
                   {product.name}
                 </h1>
 
@@ -182,22 +182,22 @@ export const ProductDetailPage: React.FC = () => {
                         className={`w-4 h-4 ${
                           star <= Math.round(product.rating)
                             ? 'fill-[#F5B800] text-[#F5B800]'
-                            : 'text-slate-200'
+                            : 'text-slate-600'
                         }`}
                       />
                     ))}
                   </div>
-                  <span className="text-sm font-bold text-[#0B1120]">
+                  <span className="text-sm font-bold text-white">
                     {product.rating.toFixed(1)}
                   </span>
-                  <a href="#reviews" className="text-sm text-slate-500 hover:text-[#0B1120]">
+                  <a href="#reviews" className="text-sm text-slate-400 hover:text-[#F5B800]">
                     ({product.reviewCount} verified reviews)
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-baseline gap-3 pb-5 border-b border-slate-200">
-                <span className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B1120]">
+              <div className="flex items-baseline gap-3 pb-5 border-b border-white/10">
+                <span className="font-display text-3xl sm:text-4xl font-extrabold text-white">
                   ${product.price.toLocaleString()}
                 </span>
                 {product.originalPrice > product.price && (
@@ -205,22 +205,22 @@ export const ProductDetailPage: React.FC = () => {
                     <span className="text-lg text-slate-400 line-through">
                       ${product.originalPrice.toLocaleString()}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#F5B800]/20 text-[#92400E] text-xs font-extrabold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#F5B800]/20 text-[#F5B800] text-xs font-extrabold">
                       {product.discountPercent}% OFF
                     </span>
                   </>
                 )}
               </div>
 
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 {product.description}
               </p>
 
               {product.colors.length > 0 && (
                 <div>
                   <div className="flex items-center justify-between text-xs mb-2.5">
-                    <span className="font-bold uppercase tracking-wider text-slate-500">Color</span>
-                    <span className="font-bold text-[#0B1120]">{selectedColor}</span>
+                    <span className="font-bold uppercase tracking-wider text-slate-400">Color</span>
+                    <span className="font-bold text-[#F5B800]">{selectedColor}</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
                     {product.colors.map((color) => (
@@ -229,12 +229,12 @@ export const ProductDetailPage: React.FC = () => {
                         onClick={() => setSelectedColor(color.name)}
                         className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           selectedColor === color.name
-                            ? 'border-[#F5B800] bg-[#F5B800]/10 text-[#0B1120]'
-                            : 'border-slate-200 text-[#0F172A] hover:border-slate-400'
+                            ? 'border-[#F5B800] bg-[#F5B800]/15 text-white'
+                            : 'border-white/15 text-slate-300 hover:border-white/40'
                         }`}
                       >
                         <span
-                          className="w-4 h-4 rounded-full border border-slate-300"
+                          className="w-4 h-4 rounded-full border border-white/30"
                           style={{ backgroundColor: color.hex }}
                         />
                         {color.name}
@@ -247,10 +247,10 @@ export const ProductDetailPage: React.FC = () => {
               {product.sizes.length > 0 && (
                 <div>
                   <div className="flex items-center justify-between text-xs mb-2.5">
-                    <span className="font-bold uppercase tracking-wider text-slate-500">
+                    <span className="font-bold uppercase tracking-wider text-slate-400">
                       Size / Option
                     </span>
-                    <span className="font-bold text-[#0B1120]">{selectedSize}</span>
+                    <span className="font-bold text-[#F5B800]">{selectedSize}</span>
                   </div>
                   <div className="flex flex-wrap gap-2.5">
                     {product.sizes.map((size) => (
@@ -259,8 +259,8 @@ export const ProductDetailPage: React.FC = () => {
                         onClick={() => setSelectedSize(size)}
                         className={`min-w-[56px] px-4 py-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           selectedSize === size
-                            ? 'bg-[#0B1120] border-[#0B1120] text-[#F5B800]'
-                            : 'bg-white border-slate-200 text-[#0F172A] hover:border-[#0B1120]'
+                            ? 'bg-[#F5B800] border-[#F5B800] text-[#0B1120] font-extrabold'
+                            : 'bg-[#0B1120] border-white/15 text-slate-200 hover:border-[#F5B800]'
                         }`}
                       >
                         {size}
@@ -272,18 +272,18 @@ export const ProductDetailPage: React.FC = () => {
 
               <div className="space-y-3 pt-2">
                 <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
-                  <div className="inline-flex items-center border border-slate-300 rounded-xl h-12 bg-white">
+                  <div className="inline-flex items-center border border-white/15 rounded-xl h-12 bg-[#0B1120]">
                     <button
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      className="px-3.5 h-full text-slate-600 hover:text-[#0B1120] cursor-pointer"
+                      className="px-3.5 h-full text-slate-300 hover:text-[#F5B800] cursor-pointer"
                       aria-label="Decrease quantity"
                     >
                       <Minus className="w-4 h-4" />
                     </button>
-                    <span className="px-4 text-sm font-bold text-[#0B1120]">{quantity}</span>
+                    <span className="px-4 text-sm font-bold text-white">{quantity}</span>
                     <button
                       onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
-                      className="px-3.5 h-full text-slate-600 hover:text-[#0B1120] cursor-pointer"
+                      className="px-3.5 h-full text-slate-300 hover:text-[#F5B800] cursor-pointer"
                       aria-label="Increase quantity"
                     >
                       <Plus className="w-4 h-4" />
@@ -303,17 +303,17 @@ export const ProductDetailPage: React.FC = () => {
                     aria-label="Toggle wishlist"
                     className={`w-12 h-12 rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
                       wishlisted
-                        ? 'border-[#F5B800] bg-[#F5B800]/15 text-[#0B1120]'
-                        : 'border-slate-300 text-[#0F172A] hover:border-[#0B1120]'
+                        ? 'border-[#F5B800] bg-[#F5B800]/20 text-[#F5B800]'
+                        : 'border-white/15 bg-[#0B1120] text-slate-200 hover:border-[#F5B800]'
                     }`}
                   >
-                    <Heart className={`w-5 h-5 ${wishlisted ? 'fill-[#F5B800] text-[#F5B800]' : ''}`} />
+                    <Heart className={`w-5 h-5 ${wishlisted ? 'fill-current' : ''}`} />
                   </button>
                 </div>
 
                 <button
                   onClick={handleBuyNow}
-                  className="w-full h-12 rounded-xl bg-[#0B1120] hover:bg-[#111C33] text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full h-12 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Zap className="w-4 h-4 text-[#F5B800]" />
                   Buy Now — Express Checkout
@@ -321,13 +321,13 @@ export const ProductDetailPage: React.FC = () => {
               </div>
 
               {product.highlights.length > 0 && (
-                <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-5 space-y-2.5">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#0B1120]">
+                <div className="rounded-2xl bg-[#0B1120] border border-white/10 p-5 space-y-2.5">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5B800]">
                     Key Highlights
                   </h3>
                   <ul className="space-y-2">
                     {product.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2.5 text-sm text-[#0F172A]">
+                      <li key={h} className="flex items-start gap-2.5 text-sm text-slate-200">
                         <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
                         <span>{h}</span>
                       </li>
@@ -344,10 +344,10 @@ export const ProductDetailPage: React.FC = () => {
                 ].map((b) => (
                   <div
                     key={b.label}
-                    className="flex flex-col items-center text-center p-3 rounded-xl border border-slate-200/80 bg-[#F8FAFC]"
+                    className="flex flex-col items-center text-center p-3 rounded-xl border border-white/10 bg-[#0B1120]"
                   >
                     <b.icon className="w-4 h-4 text-[#F5B800] mb-1" />
-                    <span className="text-[11px] font-bold text-[#0B1120]">{b.label}</span>
+                    <span className="text-[11px] font-bold text-slate-200">{b.label}</span>
                   </div>
                 ))}
               </div>
@@ -356,21 +356,21 @@ export const ProductDetailPage: React.FC = () => {
         </div>
 
         {/* Ratings & Reviews */}
-        <section id="reviews" className="mt-14 pt-12 border-t border-slate-200">
+        <section id="reviews" className="mt-14 pt-12 border-t border-white/10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#B45309] mb-1">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800] mb-1">
                   Customer Feedback
                 </p>
-                <h2 className="font-display text-2xl font-extrabold text-[#0B1120]">
+                <h2 className="font-display text-2xl font-extrabold text-white">
                   Ratings & Reviews
                 </h2>
               </div>
 
-              <div className="rounded-2xl bg-white border border-slate-200 p-6 flex items-center gap-6">
+              <div className="rounded-2xl bg-[#111C33] border border-white/10 p-6 flex items-center gap-6">
                 <div className="text-center">
-                  <p className="font-display text-4xl font-extrabold text-[#0B1120]">
+                  <p className="font-display text-4xl font-extrabold text-white">
                     {product.rating.toFixed(1)}
                   </p>
                   <div className="flex items-center justify-center gap-0.5 my-1">
@@ -378,7 +378,7 @@ export const ProductDetailPage: React.FC = () => {
                       <Star key={s} className="w-3.5 h-3.5 fill-[#F5B800] text-[#F5B800]" />
                     ))}
                   </div>
-                  <p className="text-xs text-slate-500">{product.reviewCount} reviews</p>
+                  <p className="text-xs text-slate-400">{product.reviewCount} reviews</p>
                 </div>
                 <div className="flex-1 space-y-1.5">
                   {[
@@ -389,14 +389,14 @@ export const ProductDetailPage: React.FC = () => {
                     { star: 1, pct: 0 },
                   ].map((row) => (
                     <div key={row.star} className="flex items-center gap-2 text-xs">
-                      <span className="w-3 text-slate-600 font-semibold">{row.star}</span>
-                      <div className="flex-1 h-2 rounded-full bg-slate-200 overflow-hidden">
+                      <span className="w-3 text-slate-300 font-semibold">{row.star}</span>
+                      <div className="flex-1 h-2 rounded-full bg-white/10 overflow-hidden">
                         <div
                           className="h-full bg-[#F5B800] rounded-full"
                           style={{ width: `${row.pct}%` }}
                         />
                       </div>
-                      <span className="w-8 text-right text-slate-500">{row.pct}%</span>
+                      <span className="w-8 text-right text-slate-400">{row.pct}%</span>
                     </div>
                   ))}
                 </div>
@@ -404,21 +404,21 @@ export const ProductDetailPage: React.FC = () => {
 
               <form
                 onSubmit={handleSubmitReview}
-                className="rounded-2xl bg-white border border-slate-200 p-6 space-y-4"
+                className="rounded-2xl bg-[#111C33] border border-white/10 p-6 space-y-4"
               >
-                <h3 className="text-sm font-bold text-[#0B1120]">Write a Customer Review</h3>
+                <h3 className="text-sm font-bold text-white">Write a Customer Review</h3>
                 <div className="grid grid-cols-2 gap-3">
                   <input
                     type="text"
                     value={reviewAuthor}
                     onChange={(e) => setReviewAuthor(e.target.value)}
                     placeholder="Your name"
-                    className="px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                    className="px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#F5B800]"
                   />
                   <select
                     value={reviewRating}
                     onChange={(e) => setReviewRating(Number(e.target.value))}
-                    className="px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                    className="px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white focus:outline-none focus:border-[#F5B800]"
                   >
                     {[5, 4, 3, 2, 1].map((r) => (
                       <option key={r} value={r}>
@@ -433,7 +433,7 @@ export const ProductDetailPage: React.FC = () => {
                   value={reviewTitle}
                   onChange={(e) => setReviewTitle(e.target.value)}
                   placeholder="Headline (e.g., Exceptional build quality)"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#F5B800]"
                 />
                 <textarea
                   rows={3}
@@ -441,11 +441,11 @@ export const ProductDetailPage: React.FC = () => {
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
                   placeholder="Share your experience with this product..."
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F5B800]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-[#0B1120] text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#F5B800]"
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-[#0B1120] hover:bg-[#F5B800] text-white hover:text-[#0B1120] text-xs font-bold transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#F5B800] hover:bg-[#FACC15] text-[#0B1120] text-xs font-extrabold transition-colors cursor-pointer"
                 >
                   Publish Review
                 </button>
@@ -454,11 +454,11 @@ export const ProductDetailPage: React.FC = () => {
 
             <div className="lg:col-span-7 space-y-4">
               {product.reviews.length === 0 ? (
-                <div className="rounded-2xl bg-white border border-dashed border-slate-300 p-10 text-center">
-                  <p className="text-sm font-bold text-[#0B1120]">
+                <div className="rounded-2xl bg-[#111C33] border border-dashed border-white/20 p-10 text-center">
+                  <p className="text-sm font-bold text-white">
                     Be the first to review {product.name}
                   </p>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-slate-400 mt-1">
                     Verified shoppers rate this product {product.rating.toFixed(1)} out of 5 stars.
                   </p>
                 </div>
@@ -466,15 +466,15 @@ export const ProductDetailPage: React.FC = () => {
                 product.reviews.map((rev) => (
                   <div
                     key={rev.id}
-                    className="rounded-2xl border border-slate-200 p-6 space-y-2.5 bg-white"
+                    className="rounded-2xl border border-white/10 p-6 space-y-2.5 bg-[#111C33]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-[#0B1120] text-[#F5B800] text-xs font-bold flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-full bg-[#F5B800] text-[#0B1120] text-xs font-extrabold flex items-center justify-center">
                           {rev.author.charAt(0)}
                         </div>
                         <div>
-                          <p className="text-sm font-bold text-[#0B1120]">{rev.author}</p>
+                          <p className="text-sm font-bold text-white">{rev.author}</p>
                           <p className="text-[11px] text-slate-400">
                             {rev.date} ·{' '}
                             {rev.verified && (
@@ -490,14 +490,14 @@ export const ProductDetailPage: React.FC = () => {
                             className={`w-3.5 h-3.5 ${
                               s <= rev.rating
                                 ? 'fill-[#F5B800] text-[#F5B800]'
-                                : 'text-slate-200'
+                                : 'text-slate-600'
                             }`}
                           />
                         ))}
                       </div>
                     </div>
-                    <h4 className="text-sm font-bold text-[#0B1120]">{rev.title}</h4>
-                    <p className="text-sm text-slate-600 leading-relaxed">{rev.comment}</p>
+                    <h4 className="text-sm font-bold text-white">{rev.title}</h4>
+                    <p className="text-sm text-slate-300 leading-relaxed">{rev.comment}</p>
                   </div>
                 ))
               )}
@@ -506,17 +506,17 @@ export const ProductDetailPage: React.FC = () => {
         </section>
 
         {/* Related Products */}
-        <section className="mt-16 pt-12 border-t border-slate-200">
+        <section className="mt-16 pt-12 border-t border-white/10">
           <div className="flex items-end justify-between mb-8">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#B45309] mb-1">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800] mb-1">
                 You May Also Like
               </p>
-              <h2 className="font-display text-2xl font-extrabold text-[#0B1120]">
+              <h2 className="font-display text-2xl font-extrabold text-white">
                 Related Products
               </h2>
             </div>
-            <Link to="/shop" className="text-sm font-bold text-[#0B1120] hover:text-[#B45309]">
+            <Link to="/shop" className="text-sm font-bold text-[#F5B800] hover:text-[#FACC15]">
               View All
             </Link>
           </div>

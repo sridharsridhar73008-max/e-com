@@ -56,18 +56,17 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F8FAFC] text-[#0F172A]">
-      {/* 1. MIDNIGHT NAVY + WARM GOLD HERO SECTION (matching reference aesthetic) */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#070B14] via-[#0F182D] to-[#1A2B4B] text-white">
-        {/* Ambient radial glows */}
+    <div className="bg-[#070B14] text-slate-100">
+      {/* 1. MIDNIGHT NAVY + WARM GOLD HERO SECTION */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#070B14] via-[#0F182D] to-[#1A2B4B] border-b border-white/10">
         <div className="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-[#1D4ED8]/20 blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-[#F5B800]/10 blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
             {/* Hero Copy */}
-            <div className="lg:col-span-6 space-y-6 animate-fade-in-up">
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08]">
+            <div className="lg:col-span-5 space-y-6 animate-fade-in-up">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.08] text-white">
                 Discover Your Perfect{' '}
                 <span className="text-[#F5B800]">Shopping Experience.</span>
               </h1>
@@ -77,10 +76,9 @@ export const HomePage: React.FC = () => {
                 essentials at your fingertips.
               </p>
 
-              {/* Pill Search Bar matching reference */}
               <form
                 onSubmit={handleHeroSearch}
-                className="flex items-center bg-white rounded-full p-1.5 shadow-2xl shadow-black/30 max-w-md"
+                className="flex items-center bg-white rounded-full p-1.5 shadow-2xl shadow-black/40 max-w-md"
               >
                 <div className="flex items-center gap-2.5 pl-4 flex-1">
                   <Search className="w-4 h-4 text-slate-400 shrink-0" />
@@ -102,7 +100,6 @@ export const HomePage: React.FC = () => {
                 </button>
               </form>
 
-              {/* CTA Buttons */}
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <Link
                   to="/shop"
@@ -119,7 +116,6 @@ export const HomePage: React.FC = () => {
                 </Link>
               </div>
 
-              {/* 3 Gold Trust Highlights matching reference bottom strip */}
               <div className="pt-4 grid grid-cols-3 gap-4 max-w-md border-t border-white/10">
                 {[
                   { icon: Truck, label: 'Express Delivery' },
@@ -136,21 +132,19 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Curved Gold-Bordered Hero Showcase Card */}
-            <div className="lg:col-span-6 relative">
-              <div className="relative rounded-tl-[88px] rounded-bl-[88px] rounded-tr-3xl rounded-br-3xl overflow-hidden border-2 border-[#F5B800] shadow-2xl shadow-black/50 bg-white">
+            {/* Full 16:9 Framed Hero Showcase Card — zero edge cropping */}
+            <div className="lg:col-span-7 relative">
+              <div className="relative aspect-[16/9] rounded-tl-[72px] rounded-bl-[72px] rounded-tr-3xl rounded-br-3xl overflow-hidden border-2 border-[#F5B800] shadow-2xl shadow-black/60 bg-slate-100">
                 <img
                   src="/images/hero-banner.jpg"
                   alt="ShopKart flagship luxury electronics, smartphone, watch, and designer sneakers"
-                  className="w-full h-[300px] sm:h-[410px] lg:h-[450px] object-cover object-center"
+                  className="w-full h-full object-cover object-center"
                 />
-                <div className="hidden sm:flex absolute bottom-4 left-6 right-4 items-center justify-between gap-4 rounded-2xl bg-[#0B1120]/90 backdrop-blur-md border border-[#F5B800]/40 px-5 py-3 shadow-lg">
+                <div className="hidden sm:flex absolute bottom-3.5 left-5 right-3.5 items-center justify-between gap-4 rounded-2xl bg-[#0B1120]/90 backdrop-blur-md border border-[#F5B800]/40 px-5 py-2.5 shadow-xl">
                   <div className="flex items-center gap-3">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#F5B800] animate-pulse" />
                     <div>
-                      <p className="text-xs font-bold text-white">
-                        Winter 2026 Flagship Drop
-                      </p>
+                      <p className="text-xs font-bold text-white">Winter 2026 Flagship Drop</p>
                       <p className="text-[11px] text-slate-300">
                         Up to 25% off + code SHOPKART15
                       </p>
@@ -173,19 +167,19 @@ export const HomePage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#B45309] mb-2">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800] mb-2">
               Departments
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1120] tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Explore Our 8 Signature Categories
             </h2>
           </div>
           <Link
             to="/categories"
-            className="text-sm font-bold text-[#0B1120] hover:text-[#B45309] inline-flex items-center gap-1.5 transition-colors"
+            className="text-sm font-bold text-[#F5B800] hover:text-[#FACC15] inline-flex items-center gap-1.5 transition-colors"
           >
             View All Categories
-            <ArrowRight className="w-4 h-4 text-[#F5B800]" />
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
@@ -194,24 +188,26 @@ export const HomePage: React.FC = () => {
             <Link
               key={cat.id}
               to={`/shop?category=${cat.id}`}
-              className="group relative rounded-2xl border border-slate-200/90 bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#0B1120]/[0.08] hover:border-[#F5B800]"
+              className="group relative rounded-2xl border border-white/10 bg-[#111C33] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 hover:border-[#F5B800]/70"
             >
-              <div className="aspect-[4/3] bg-[#F8FAFC] overflow-hidden">
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+              <div className="p-2.5 pb-0">
+                <div className="aspect-[4/3] rounded-xl bg-slate-100 overflow-hidden">
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
               </div>
-              <div className="p-4 flex items-center justify-between gap-2 bg-white">
+              <div className="p-4 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-[#0B1120] transition-colors truncate">
+                  <h3 className="text-sm font-bold text-white group-hover:text-[#F5B800] transition-colors truncate">
                     {cat.name}
                   </h3>
-                  <p className="text-[11px] text-slate-500 truncate">{cat.accentTag}</p>
+                  <p className="text-[11px] text-slate-400 truncate">{cat.accentTag}</p>
                 </div>
-                <span className="w-7 h-7 rounded-full bg-[#0B1120] group-hover:bg-[#F5B800] text-white group-hover:text-[#0B1120] flex items-center justify-center shrink-0 transition-colors">
+                <span className="w-7 h-7 rounded-full bg-white/10 group-hover:bg-[#F5B800] text-white group-hover:text-[#0B1120] flex items-center justify-center shrink-0 transition-colors">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -221,23 +217,23 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 3. FEATURED PRODUCTS */}
-      <section className="bg-white border-y border-slate-200/80 py-16 sm:py-20">
+      <section className="bg-[#0B1120] border-y border-white/10 py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#B45309] mb-2">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800] mb-2">
                 Curated Selection
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1120] tracking-tight">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                 Featured Products
               </h2>
             </div>
             <Link
               to="/shop"
-              className="text-sm font-bold text-[#0B1120] hover:text-[#B45309] inline-flex items-center gap-1.5 transition-colors"
+              className="text-sm font-bold text-[#F5B800] hover:text-[#FACC15] inline-flex items-center gap-1.5 transition-colors"
             >
               Shop Full Catalog
-              <ArrowRight className="w-4 h-4 text-[#F5B800]" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
@@ -253,21 +249,20 @@ export const HomePage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#B45309] mb-2">
-              <TrendingUp className="w-3.5 h-3.5 text-[#F5B800]" />
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800] mb-2">
+              <TrendingUp className="w-3.5 h-3.5" />
               <span>Most Coveted Right Now</span>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1120] tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Trending Collections
             </h2>
           </div>
-          <p className="lg:col-span-5 text-sm text-slate-600 leading-relaxed">
+          <p className="lg:col-span-5 text-sm text-slate-400 leading-relaxed">
             Signature releases dominating wishlists this week—from bespoke Italian wool tailoring
             and sapphire chronographs to titanium smartphones.
           </p>
         </div>
 
-        {/* Highlight Collection Banners */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
           {[
             {
@@ -295,21 +290,21 @@ export const HomePage: React.FC = () => {
             <Link
               key={col.title}
               to={`/shop?category=${col.category}`}
-              className="group relative rounded-2xl overflow-hidden bg-[#0B1120] text-white h-64 flex items-end p-6 shadow-md border border-[#F5B800]/20 hover:border-[#F5B800] transition-all"
+              className="group relative rounded-2xl overflow-hidden bg-[#111C33] text-white h-64 flex items-end p-6 shadow-xl border border-white/10 hover:border-[#F5B800] transition-all"
             >
               <img
                 src={col.image}
                 alt={col.title}
-                className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-75 transition-all duration-500"
+                className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 group-hover:opacity-70 transition-all duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/55 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#0B1120]/65 to-transparent" />
               <div className="relative z-10 w-full flex items-end justify-between gap-3">
                 <div>
                   <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#F5B800] text-[#0B1120] text-[10px] font-extrabold uppercase tracking-wider mb-2">
                     {col.tag}
                   </span>
                   <h3 className="font-display text-xl font-bold leading-tight">{col.title}</h3>
-                  <p className="text-xs text-slate-200 mt-0.5">{col.subtitle}</p>
+                  <p className="text-xs text-slate-300 mt-0.5">{col.subtitle}</p>
                 </div>
                 <span className="w-9 h-9 rounded-full bg-white text-[#0B1120] group-hover:bg-[#F5B800] flex items-center justify-center transition-colors shrink-0">
                   <ArrowRight className="w-4 h-4" />
@@ -328,7 +323,7 @@ export const HomePage: React.FC = () => {
 
       {/* 5. SPECIAL OFFERS & DISCOUNTS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="rounded-3xl bg-gradient-to-br from-[#070B14] via-[#0F182D] to-[#1A2B4B] text-white p-7 sm:p-10 lg:p-12 overflow-hidden relative mb-10 shadow-xl border border-[#F5B800]/25">
+        <div className="rounded-3xl bg-gradient-to-br from-[#111C33] via-[#0F182D] to-[#1A2B4B] text-white p-7 sm:p-10 lg:p-12 overflow-hidden relative mb-10 shadow-2xl border border-[#F5B800]/30">
           <div className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-[#F5B800]/15 blur-3xl pointer-events-none" />
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
@@ -350,11 +345,11 @@ export const HomePage: React.FC = () => {
                   Ends in:
                 </span>
                 <div className="flex items-center gap-1.5 font-mono text-sm font-bold">
-                  <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">
+                  <span className="px-2.5 py-1 rounded-lg bg-[#070B14]/70 border border-white/15">
                     {hours}h
                   </span>
                   <span className="text-slate-400">:</span>
-                  <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">
+                  <span className="px-2.5 py-1 rounded-lg bg-[#070B14]/70 border border-white/15">
                     {mins}m
                   </span>
                   <span className="text-slate-400">:</span>
@@ -372,11 +367,11 @@ export const HomePage: React.FC = () => {
               ].map((promo) => (
                 <div
                   key={promo.code}
-                  className="flex items-center justify-between gap-3 rounded-2xl bg-white/10 border border-white/15 px-4 py-3.5 backdrop-blur-sm"
+                  className="flex items-center justify-between gap-3 rounded-2xl bg-[#070B14]/60 border border-white/15 px-4 py-3.5 backdrop-blur-sm"
                 >
                   <div>
                     <p className="font-mono text-sm font-bold text-[#F5B800]">{promo.code}</p>
-                    <p className="text-xs text-slate-200">{promo.desc}</p>
+                    <p className="text-xs text-slate-300">{promo.desc}</p>
                   </div>
                   <button
                     onClick={() => handleCopyCode(promo.code)}
@@ -408,7 +403,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 6. VALUE PROPOSITION STRIP */}
-      <section className="border-t border-slate-200 bg-white py-14">
+      <section className="border-t border-white/10 bg-[#0B1120] py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {[
             {
@@ -433,12 +428,12 @@ export const HomePage: React.FC = () => {
             },
           ].map((item) => (
             <div key={item.title} className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-2xl bg-[#0B1120] text-[#F5B800] flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-[#111C33] border border-[#F5B800]/30 text-[#F5B800] flex items-center justify-center shrink-0">
                 <item.icon className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-[#0B1120]">{item.title}</h3>
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed">{item.desc}</p>
+                <h3 className="text-sm font-bold text-white">{item.title}</h3>
+                <p className="text-xs text-slate-400 mt-1 leading-relaxed">{item.desc}</p>
               </div>
             </div>
           ))}

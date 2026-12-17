@@ -69,15 +69,15 @@ export const ShopPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F8FAFC] min-h-screen">
-      <div className="bg-gradient-to-r from-[#070B14] via-[#0F182D] to-[#1A2B4B] text-white border-b border-white/10">
+    <div className="bg-[#070B14] min-h-screen text-slate-100">
+      <div className="bg-gradient-to-r from-[#070B14] via-[#0F182D] to-[#1A2B4B] border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800] mb-2">
             ShopKart Catalog
           </p>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+              <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                 {selectedCategory === 'all'
                   ? 'All Curated Products'
                   : categories.find((c) => c.id === selectedCategory)?.name || 'Catalog'}
@@ -95,13 +95,13 @@ export const ShopPage: React.FC = () => {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Filter by keyword..."
-                  className="pl-9 pr-4 py-2 rounded-xl border border-white/15 bg-white text-sm text-[#0B1120] focus:outline-none focus:border-[#F5B800] w-56"
+                  className="pl-9 pr-4 py-2 rounded-xl border border-white/15 bg-[#111C33] text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#F5B800] w-56"
                 />
               </div>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                className="px-3.5 py-2 rounded-xl border border-white/15 bg-white text-sm font-semibold text-[#0B1120] focus:outline-none focus:border-[#F5B800]"
+                className="px-3.5 py-2 rounded-xl border border-white/15 bg-[#111C33] text-sm font-semibold text-white focus:outline-none focus:border-[#F5B800]"
               >
                 <option value="featured">Sort: Featured</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -117,22 +117,22 @@ export const ShopPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <aside className="lg:col-span-3 space-y-6">
-            <div className="rounded-2xl border border-slate-200 p-5 space-y-6 bg-white sticky top-24 shadow-xs">
+            <div className="rounded-2xl border border-white/10 p-5 space-y-6 bg-[#111C33] sticky top-24 shadow-xl">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#0B1120]">
+                <div className="flex items-center gap-2 text-sm font-bold text-white">
                   <SlidersHorizontal className="w-4 h-4 text-[#F5B800]" />
                   Filters
                 </div>
                 <button
                   onClick={resetFilters}
-                  className="text-xs font-bold text-[#B45309] hover:underline cursor-pointer"
+                  className="text-xs font-bold text-[#F5B800] hover:underline cursor-pointer"
                 >
                   Reset All
                 </button>
               </div>
 
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
                   Category
                 </h3>
                 <div className="space-y-1">
@@ -140,8 +140,8 @@ export const ShopPage: React.FC = () => {
                     onClick={() => handleCategoryChange('all')}
                     className={`w-full text-left px-3 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                       selectedCategory === 'all'
-                        ? 'bg-[#0B1120] text-white'
-                        : 'text-[#0F172A] hover:bg-[#F8FAFC]'
+                        ? 'bg-[#F5B800] text-[#0B1120] font-extrabold'
+                        : 'text-slate-200 hover:bg-white/10'
                     }`}
                   >
                     All Departments
@@ -152,8 +152,8 @@ export const ShopPage: React.FC = () => {
                       onClick={() => handleCategoryChange(cat.id)}
                       className={`w-full text-left px-3 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer flex items-center justify-between ${
                         selectedCategory === cat.id
-                          ? 'bg-[#F5B800] text-[#0B1120] font-bold'
-                          : 'text-[#0F172A] hover:bg-[#F8FAFC]'
+                          ? 'bg-[#F5B800] text-[#0B1120] font-extrabold'
+                          : 'text-slate-200 hover:bg-white/10'
                       }`}
                     >
                       <span>{cat.name}</span>
@@ -166,9 +166,9 @@ export const ShopPage: React.FC = () => {
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
                   <span>Max Price</span>
-                  <span className="text-[#0B1120] font-mono">${maxPrice}</span>
+                  <span className="text-[#F5B800] font-mono">${maxPrice}</span>
                 </div>
                 <input
                   type="range"
@@ -186,7 +186,7 @@ export const ShopPage: React.FC = () => {
               </div>
 
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
                   Minimum Rating
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -196,8 +196,8 @@ export const ShopPage: React.FC = () => {
                       onClick={() => setMinRating(r)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold border inline-flex items-center gap-1 cursor-pointer transition-colors ${
                         minRating === r
-                          ? 'border-[#F5B800] bg-[#F5B800]/15 text-[#0B1120]'
-                          : 'border-slate-200 text-slate-600 hover:border-slate-300'
+                          ? 'border-[#F5B800] bg-[#F5B800]/20 text-[#F5B800]'
+                          : 'border-white/15 text-slate-300 hover:border-white/35'
                       }`}
                     >
                       {r === 0 ? (
@@ -213,8 +213,8 @@ export const ShopPage: React.FC = () => {
                 </div>
               </div>
 
-              <label className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100 cursor-pointer">
-                <span className="text-sm font-semibold text-[#0F172A]">15%+ Off Deals Only</span>
+              <label className="flex items-center justify-between gap-3 pt-2 border-t border-white/10 cursor-pointer">
+                <span className="text-sm font-semibold text-slate-200">15%+ Off Deals Only</span>
                 <input
                   type="checkbox"
                   checked={discountsOnly}
@@ -227,12 +227,12 @@ export const ShopPage: React.FC = () => {
 
           <div className="lg:col-span-9">
             {filteredProducts.length === 0 ? (
-              <div className="rounded-3xl bg-white border border-dashed border-slate-300 p-14 text-center">
+              <div className="rounded-3xl bg-[#111C33] border border-dashed border-white/20 p-14 text-center">
                 <X className="w-10 h-10 text-slate-400 mx-auto mb-3" />
-                <h3 className="font-display text-lg font-bold text-[#0B1120]">
+                <h3 className="font-display text-lg font-bold text-white">
                   No matching products
                 </h3>
-                <p className="text-sm text-slate-500 mt-1">
+                <p className="text-sm text-slate-400 mt-1">
                   Try widening your price range or clearing your search filters.
                 </p>
                 <button
