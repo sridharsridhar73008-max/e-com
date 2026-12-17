@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-label="Cashmere Overcoat">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#27272A"/>
+      <stop offset="50%" stop-color="#111113"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="cobalt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.16"/>
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <rect width="640" height="640" fill="url(#spot)"/>
+  <!-- Studio plinth -->
+  <ellipse cx="320" cy="520" rx="185" ry="26" fill="#CBD5E1" opacity="0.5"/>
+  <ellipse cx="320" cy="516" rx="160" ry="20" fill="#FFFFFF" opacity="0.85"/>
+  
+    <g filter="url(#shadow)">
+      <path d="M220 112 L278 96 L320 132 L362 96 L420 112 L462 245 L438 492 L202 492 L178 245 Z" fill="url(#dark)"/>
+      <path d="M278 96 L320 265 L278 232 L252 155 Z" fill="#18181B" stroke="#3F3F46" stroke-width="1"/>
+      <path d="M362 96 L320 265 L362 232 L388 155 Z" fill="#18181B" stroke="#3F3F46" stroke-width="1"/>
+      <line x1="320" y1="265" x2="320" y2="492" stroke="#27272A" stroke-width="2"/>
+      <rect x="225" y="315" width="54" height="8" rx="3" fill="#27272A"/>
+      <rect x="361" y="315" width="54" height="8" rx="3" fill="#27272A"/>
+      <circle cx="320" cy="285" r="5" fill="#2563EB"/>
+    </g>
+  
+</svg>

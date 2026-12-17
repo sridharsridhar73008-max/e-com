@@ -1,0 +1,257 @@
+import React, { useMemo, useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { Search, SlidersHorizontal, Star, X } from 'lucide-react';
+import { useStore } from '../context/StoreContext';
+import { ProductCard } from '../components/ProductCard';
+
+export const ShopPage: React.FC = () => {
+  const { products, categories } = useStore();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const initialCat = searchParams.get('category') || 'all';
+  const initialQuery = searchParams.get('q') || '';
+
+  const [selectedCategory, setSelectedCategory] = useState(initialCat);
+  const [query, setQuery] = useState(initialQuery);
+  const [maxPrice, setMaxPrice] = useState(1600);
+  const [minRating, setMinRating] = useState(0);
+  const [discountsOnly, setDiscountsOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating' | 'discount'>('featured');
+
+  useEffect(() => {
+    setSelectedCategory(searchParams.get('category') || 'all');
+    setQuery(searchParams.get('q') || '');
+  }, [searchParams]);
+
+  const handleCategoryChange = (catId: string) => {
+    setSelectedCategory(catId);
+    const next = new URLSearchParams(searchParams);
+    if (catId === 'all') next.delete('category');
+    else next.set('category', catId);
+    setSearchParams(next);
+  };
+
+  const filteredProducts = useMemo(() => {
+    return products
+      .filter((p) => {
+        if (selectedCategory !== 'all' && p.categoryId !== selectedCategory) return false;
+        if (p.price > maxPrice) return false;
+        if (p.rating < minRating) return false;
+        if (discountsOnly && p.discountPercent < 15) return false;
+        if (query.trim()) {
+          const q = query.toLowerCase();
+          return (
+            p.name.toLowerCase().includes(q) ||
+            p.brand.toLowerCase().includes(q) ||
+            p.categoryName.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q)
+          );
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        if (sortBy === 'price-asc') return a.price - b.price;
+        if (sortBy === 'price-desc') return b.price - a.price;
+        if (sortBy === 'rating') return b.rating - a.rating;
+        if (sortBy === 'discount') return b.discountPercent - a.discountPercent;
+        return Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured));
+      });
+  }, [products, selectedCategory, query, maxPrice, minRating, discountsOnly, sortBy]);
+
+  const resetFilters = () => {
+    setSelectedCategory('all');
+    setQuery('');
+    setMaxPrice(1600);
+    setMinRating(0);
+    setDiscountsOnly(false);
+    setSortBy('featured');
+    setSearchParams({});
+  };
+
+  return (
+    <div className="bg-[#F8FAFC] min-h-screen">
+      <div className="bg-gradient-to-r from-[#070B14] via-[#0F182D] to-[#1A2B4B] text-white border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800] mb-2">
+            ShopKart Catalog
+          </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+                {selectedCategory === 'all'
+                  ? 'All Curated Products'
+                  : categories.find((c) => c.id === selectedCategory)?.name || 'Catalog'}
+              </h1>
+              <p className="text-sm text-slate-300 mt-1">
+                Showing {filteredProducts.length} of {products.length} verified products
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Filter by keyword..."
+                  className="pl-9 pr-4 py-2 rounded-xl border border-white/15 bg-white text-sm text-[#0B1120] focus:outline-none focus:border-[#F5B800] w-56"
+                />
+              </div>
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                className="px-3.5 py-2 rounded-xl border border-white/15 bg-white text-sm font-semibold text-[#0B1120] focus:outline-none focus:border-[#F5B800]"
+              >
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+                <option value="discount">Highest Discount</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <aside className="lg:col-span-3 space-y-6">
+            <div className="rounded-2xl border border-slate-200 p-5 space-y-6 bg-white sticky top-24 shadow-xs">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#0B1120]">
+                  <SlidersHorizontal className="w-4 h-4 text-[#F5B800]" />
+                  Filters
+                </div>
+                <button
+                  onClick={resetFilters}
+                  className="text-xs font-bold text-[#B45309] hover:underline cursor-pointer"
+                >
+                  Reset All
+                </button>
+              </div>
+
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                  Category
+                </h3>
+                <div className="space-y-1">
+                  <button
+                    onClick={() => handleCategoryChange('all')}
+                    className={`w-full text-left px-3 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
+                      selectedCategory === 'all'
+                        ? 'bg-[#0B1120] text-white'
+                        : 'text-[#0F172A] hover:bg-[#F8FAFC]'
+                    }`}
+                  >
+                    All Departments
+                  </button>
+                  {categories.map((cat) => (
+                    <button
+                      key={cat.id}
+                      onClick={() => handleCategoryChange(cat.id)}
+                      className={`w-full text-left px-3 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer flex items-center justify-between ${
+                        selectedCategory === cat.id
+                          ? 'bg-[#F5B800] text-[#0B1120] font-bold'
+                          : 'text-[#0F172A] hover:bg-[#F8FAFC]'
+                      }`}
+                    >
+                      <span>{cat.name}</span>
+                      <span className="text-xs opacity-80">
+                        {products.filter((p) => p.categoryId === cat.id).length}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                  <span>Max Price</span>
+                  <span className="text-[#0B1120] font-mono">${maxPrice}</span>
+                </div>
+                <input
+                  type="range"
+                  min={100}
+                  max={1600}
+                  step={50}
+                  value={maxPrice}
+                  onChange={(e) => setMaxPrice(Number(e.target.value))}
+                  className="w-full accent-[#F5B800] cursor-pointer"
+                />
+                <div className="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <span>$100</span>
+                  <span>$1,600</span>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+                  Minimum Rating
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {[0, 4.5, 4.8].map((r) => (
+                    <button
+                      key={r}
+                      onClick={() => setMinRating(r)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                        minRating === r
+                          ? 'border-[#F5B800] bg-[#F5B800]/15 text-[#0B1120]'
+                          : 'border-slate-200 text-slate-600 hover:border-slate-300'
+                      }`}
+                    >
+                      {r === 0 ? (
+                        'Any'
+                      ) : (
+                        <>
+                          <Star className="w-3 h-3 fill-[#F5B800] text-[#F5B800]" />
+                          {r}+
+                        </>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <label className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100 cursor-pointer">
+                <span className="text-sm font-semibold text-[#0F172A]">15%+ Off Deals Only</span>
+                <input
+                  type="checkbox"
+                  checked={discountsOnly}
+                  onChange={(e) => setDiscountsOnly(e.target.checked)}
+                  className="w-4 h-4 accent-[#F5B800] rounded"
+                />
+              </label>
+            </div>
+          </aside>
+
+          <div className="lg:col-span-9">
+            {filteredProducts.length === 0 ? (
+              <div className="rounded-3xl bg-white border border-dashed border-slate-300 p-14 text-center">
+                <X className="w-10 h-10 text-slate-400 mx-auto mb-3" />
+                <h3 className="font-display text-lg font-bold text-[#0B1120]">
+                  No matching products
+                </h3>
+                <p className="text-sm text-slate-500 mt-1">
+                  Try widening your price range or clearing your search filters.
+                </p>
+                <button
+                  onClick={resetFilters}
+                  className="mt-5 px-5 py-2.5 rounded-full bg-[#F5B800] hover:bg-[#FACC15] text-[#0B1120] text-sm font-extrabold transition-colors cursor-pointer"
+                >
+                  Clear Filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
+                {filteredProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
