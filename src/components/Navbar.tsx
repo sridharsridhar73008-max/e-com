@@ -196,9 +196,9 @@ export const Navbar: React.FC = () => {
             </form>
 
             {searchFocused && searchQuery.trim() && (
-              <div className="absolute right-0 top-full mt-2 w-80 rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden z-50">
+              <div className="absolute right-0 top-full mt-2 w-80 rounded-2xl bg-[#111C33] border border-white/15 shadow-2xl overflow-hidden z-50">
                 {searchResults.length > 0 ? (
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-white/10">
                     {searchResults.map((item) => (
                       <Link
                         key={item.id}
@@ -207,31 +207,31 @@ export const Navbar: React.FC = () => {
                           setSearchFocused(false);
                           setSearchQuery('');
                         }}
-                        className="flex items-center gap-3 p-3 hover:bg-[#F8FAFC] transition-colors"
+                        className="flex items-center gap-3 p-3 hover:bg-white/10 transition-colors"
                       >
                         <img
                           src={item.images[0]}
                           alt={item.name}
-                          className="w-11 h-11 rounded-lg object-cover bg-[#F8FAFC]"
+                          className="w-11 h-11 rounded-lg object-cover bg-slate-100"
                         />
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs font-bold text-[#0F172A] truncate">{item.name}</p>
-                          <p className="text-[11px] text-slate-500">{item.categoryName}</p>
+                          <p className="text-xs font-bold text-white truncate">{item.name}</p>
+                          <p className="text-[11px] text-slate-400">{item.categoryName}</p>
                         </div>
-                        <span className="text-xs font-extrabold text-[#0B1120] bg-[#F5B800]/20 px-2 py-0.5 rounded-md">
+                        <span className="text-xs font-extrabold text-[#0B1120] bg-[#F5B800] px-2 py-0.5 rounded-md">
                           ${item.price}
                         </span>
                       </Link>
                     ))}
                     <button
                       onClick={handleSearchSubmit}
-                      className="w-full py-2.5 text-xs font-bold text-[#0B1120] bg-[#F5B800] hover:bg-[#E0A800] transition-colors cursor-pointer"
+                      className="w-full py-2.5 text-xs font-bold text-[#0B1120] bg-[#F5B800] hover:bg-[#FACC15] transition-colors cursor-pointer"
                     >
                       View all results for "{searchQuery}"
                     </button>
                   </div>
                 ) : (
-                  <div className="p-4 text-center text-xs text-slate-500">
+                  <div className="p-4 text-center text-xs text-slate-400">
                     No matching products found.
                   </div>
                 )}
