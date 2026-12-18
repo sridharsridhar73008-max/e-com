@@ -27,9 +27,11 @@ const TRACKING_STEPS: OrderStatus[] = [
 
 export const AccountPage: React.FC = () => {
   const {
+    backendMode,
     currentUser,
     login,
     signup,
+    sendPasswordReset,
     logout,
     orders,
     wishlist,
@@ -70,18 +72,23 @@ export const AccountPage: React.FC = () => {
     setSearchParams({ tab });
   };
 
-  const handleLoginSubmit = (e: React.FormEvent) => {
+  const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    login(email);
+    await login(email, password);
   };
 
-  const handleSignupSubmit = (e: React.FormEvent) => {
+  const handleSignupSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    signup(fullName, email, phone || '+1 (555) 123-4567');
+    await signup(fullName, email, phone || '+1 (555) 123-4567', password);
   };
 
-  const handleForgotSubmit = (e: React.FormEvent) => {
+  const handleForgotSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (backendMode === 'supabase') {
+      const res = await sendPasswordReset(email);
+      if (res.ok) setAuthMode('login');
+      return;
+    }
     if (resetStep === 1) {
       addToast('Reset Code Sent', `Verification code sent to ${email}`, 'info');
       setResetStep(2);
@@ -192,25 +199,27 @@ export const AccountPage: React.FC = () => {
                 Sign In
               </button>
 
-              <div className="pt-3 border-t border-white/10 space-y-2">
-                <p className="text-[11px] text-center text-slate-400">Quick Demo Access</p>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => login('alex@shopkart.com', 'customer')}
-                    className="py-2 px-3 rounded-xl border border-white/15 bg-[#0B1120] hover:border-[#F5B800] text-xs font-bold text-white cursor-pointer"
-                  >
-                    Demo Customer
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => login('admin@shopkart.com', 'admin')}
-                    className="py-2 px-3 rounded-xl border border-[#F5B800]/40 bg-[#F5B800]/10 hover:bg-[#F5B800]/20 text-xs font-bold text-[#F5B800] cursor-pointer"
-                  >
-                    Demo Admin
-                  </button>
+              {backendMode === 'local' && (
+                <div className="pt-3 border-t border-white/10 space-y-2">
+                  <p className="text-[11px] text-center text-slate-400">Quick Demo Access</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => login('alex@shopkart.com', '', 'customer')}
+                      className="py-2 px-3 rounded-xl border border-white/15 bg-[#0B1120] hover:border-[#F5B800] text-xs font-bold text-white cursor-pointer"
+                    >
+                      Demo Customer
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => login('admin@shopkart.com', '', 'admin')}
+                      className="py-2 px-3 rounded-xl border border-[#F5B800]/40 bg-[#F5B800]/10 hover:bg-[#F5B800]/20 text-xs font-bold text-[#F5B800] cursor-pointer"
+                    >
+                      Demo Admin
+                    </button>
+                  </div>
                 </div>
-              </div>
+              )}
             </form>
           )}
 

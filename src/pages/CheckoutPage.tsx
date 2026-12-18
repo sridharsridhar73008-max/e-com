@@ -42,10 +42,10 @@ export const CheckoutPage: React.FC = () => {
 
   const [placedOrder, setPlacedOrder] = useState<Order | null>(null);
 
-  const handleSubmitOrder = (e: React.FormEvent) => {
+  const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (cart.length === 0) return;
-    const order = placeOrder({
+    const order = await placeOrder({
       address: {
         fullName,
         email,

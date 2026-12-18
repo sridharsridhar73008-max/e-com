@@ -4,23 +4,31 @@ import { Search, SlidersHorizontal, Star, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
 export const ShopPage: React.FC = () => {
   const { products, categories } = useStore();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const initialCat = searchParams.get('category') || 'all';
   const initialQuery = searchParams.get('q') || '';
+  const initialLetter = (searchParams.get('letter') || 'ALL').toUpperCase();
 
   const [selectedCategory, setSelectedCategory] = useState(initialCat);
+  const [selectedBrand, setSelectedBrand] = useState('ALL');
   const [query, setQuery] = useState(initialQuery);
+  const [selectedLetter, setSelectedLetter] = useState(initialLetter);
   const [maxPrice, setMaxPrice] = useState(1600);
   const [minRating, setMinRating] = useState(0);
   const [discountsOnly, setDiscountsOnly] = useState(false);
-  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating' | 'discount'>('featured');
+  const [sortBy, setSortBy] = useState<
+    'name-asc' | 'name-desc' | 'featured' | 'price-asc' | 'price-desc' | 'rating' | 'discount'
+  >(initialLetter !== 'ALL' ? 'name-asc' : 'name-asc');
 
   useEffect(() => {
     setSelectedCategory(searchParams.get('category') || 'all');
     setQuery(searchParams.get('q') || '');
+    setSelectedLetter((searchParams.get('letter') || 'ALL').toUpperCase());
   }, [searchParams]);
 
   const handleCategoryChange = (catId: string) => {
@@ -31,10 +39,26 @@ export const ShopPage: React.FC = () => {
     setSearchParams(next);
   };
 
+  const handleLetterChange = (letter: string) => {
+    setSelectedLetter(letter);
+    const next = new URLSearchParams(searchParams);
+    if (letter === 'ALL') next.delete('letter');
+    else next.set('letter', letter);
+    setSearchParams(next);
+  };
+
+  const allBrands = useMemo(
+    () => Array.from(new Set(products.map((p) => p.brand))).sort(),
+    [products]
+  );
+
   const filteredProducts = useMemo(() => {
     return products
       .filter((p) => {
         if (selectedCategory !== 'all' && p.categoryId !== selectedCategory) return false;
+        if (selectedBrand !== 'ALL' && p.brand !== selectedBrand) return false;
+        if (selectedLetter !== 'ALL' && !p.name.toUpperCase().startsWith(selectedLetter))
+          return false;
         if (p.price > maxPrice) return false;
         if (p.rating < minRating) return false;
         if (discountsOnly && p.discountPercent < 15) return false;
@@ -50,40 +74,45 @@ export const ShopPage: React.FC = () => {
         return true;
       })
       .sort((a, b) => {
+        if (sortBy === 'name-asc') return a.name.localeCompare(b.name);
+        if (sortBy === 'name-desc') return b.name.localeCompare(a.name);
         if (sortBy === 'price-asc') return a.price - b.price;
         if (sortBy === 'price-desc') return b.price - a.price;
         if (sortBy === 'rating') return b.rating - a.rating;
         if (sortBy === 'discount') return b.discountPercent - a.discountPercent;
         return Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured));
       });
-  }, [products, selectedCategory, query, maxPrice, minRating, discountsOnly, sortBy]);
+  }, [products, selectedCategory, selectedBrand, selectedLetter, query, maxPrice, minRating, discountsOnly, sortBy]);
 
   const resetFilters = () => {
     setSelectedCategory('all');
+    setSelectedBrand('ALL');
+    setSelectedLetter('ALL');
     setQuery('');
     setMaxPrice(1600);
     setMinRating(0);
     setDiscountsOnly(false);
-    setSortBy('featured');
+    setSortBy('name-asc');
     setSearchParams({});
   };
 
   return (
     <div className="bg-[#070B14] min-h-screen text-slate-100">
       <div className="bg-gradient-to-r from-[#070B14] via-[#0F182D] to-[#1A2B4B] border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800] mb-2">
-            ShopKart Catalog
-          </p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800] mb-2">
+                ShopKart A–Z Catalog
+              </p>
               <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                 {selectedCategory === 'all'
-                  ? 'All Curated Products'
+                  ? 'All Products (A to Z)'
                   : categories.find((c) => c.id === selectedCategory)?.name || 'Catalog'}
               </h1>
               <p className="text-sm text-slate-300 mt-1">
                 Showing {filteredProducts.length} of {products.length} verified products
+                {selectedLetter !== 'ALL' ? ` starting with "${selectedLetter}"` : ''}
               </p>
             </div>
 
@@ -99,16 +128,68 @@ export const ShopPage: React.FC = () => {
                 />
               </div>
               <select
+                value={selectedBrand}
+                onChange={(e) => setSelectedBrand(e.target.value)}
+                className="px-3.5 py-2 rounded-xl border border-white/15 bg-[#111C33] text-sm font-semibold text-white focus:outline-none focus:border-[#F5B800]"
+              >
+                <option value="ALL">All Brands ({allBrands.length})</option>
+                {allBrands.map((b) => (
+                  <option key={b} value={b}>
+                    {b}
+                  </option>
+                ))}
+              </select>
+              <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
                 className="px-3.5 py-2 rounded-xl border border-white/15 bg-[#111C33] text-sm font-semibold text-white focus:outline-none focus:border-[#F5B800]"
               >
+                <option value="name-asc">Sort: A to Z</option>
+                <option value="name-desc">Sort: Z to A</option>
                 <option value="featured">Sort: Featured</option>
                 <option value="price-asc">Price: Low to High</option>
                 <option value="price-desc">Price: High to Low</option>
                 <option value="rating">Top Rated</option>
                 <option value="discount">Highest Discount</option>
               </select>
+            </div>
+          </div>
+
+          {/* Interactive A to Z Letter Filter Bar */}
+          <div className="pt-4 border-t border-white/10">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <button
+                onClick={() => handleLetterChange('ALL')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
+                  selectedLetter === 'ALL'
+                    ? 'bg-[#F5B800] text-[#0B1120]'
+                    : 'bg-[#111C33] border border-white/10 text-slate-300 hover:border-[#F5B800]'
+                }`}
+              >
+                All A–Z
+              </button>
+              {ALPHABET.map((letter) => {
+                const count = products.filter((p) =>
+                  p.name.toUpperCase().startsWith(letter)
+                ).length;
+                const active = selectedLetter === letter;
+                return (
+                  <button
+                    key={letter}
+                    onClick={() => handleLetterChange(letter)}
+                    title={`${count} product(s) starting with ${letter}`}
+                    className={`w-8 h-8 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center ${
+                      active
+                        ? 'bg-[#F5B800] text-[#0B1120] font-extrabold scale-105'
+                        : count > 0
+                        ? 'bg-[#111C33] border border-white/10 text-white hover:border-[#F5B800] hover:text-[#F5B800]'
+                        : 'bg-[#0B1120] border border-white/5 text-slate-600'
+                    }`}
+                  >
+                    {letter}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

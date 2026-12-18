@@ -157,7 +157,7 @@ export const Navbar: React.FC = () => {
                     onClick={() => setShowCatMenu(false)}
                     className="col-span-2 mt-1 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs font-bold text-[#F5B800] hover:text-white px-2 transition-colors"
                   >
-                    <span>Explore all 8 departments</span>
+                    <span>Explore all {categories.length} departments</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

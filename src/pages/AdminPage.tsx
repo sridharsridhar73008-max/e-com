@@ -35,10 +35,39 @@ const IMAGE_CHOICES = [
   { label: 'Weekender Set', value: '/images/cat-accessories.svg' },
   { label: 'Polarized Sunglasses', value: '/images/prod-sunglasses.svg' },
   { label: 'Commuter Backpack', value: '/images/prod-backpack.svg' },
+  { label: 'Water Bottle', value: '/images/daily-bottle.svg' },
+  { label: 'Cookware Pot', value: '/images/daily-cookware.svg' },
+  { label: 'Glass Meal Prep Set', value: '/images/daily-mealprep.svg' },
+  { label: 'Electric Toothbrush', value: '/images/daily-toothbrush.svg' },
+  { label: 'Skincare Kit', value: '/images/daily-skincare.svg' },
+  { label: 'Ionic Hair Dryer', value: '/images/daily-hairdryer.svg' },
+  { label: 'Coffee Beans', value: '/images/daily-coffee.svg' },
+  { label: 'Olive Oil', value: '/images/daily-oliveoil.svg' },
+  { label: 'Wildflower Honey', value: '/images/daily-honey.svg' },
+  { label: 'Cordless Vacuum', value: '/images/daily-vacuum.svg' },
+  { label: 'Cotton Bedding Set', value: '/images/daily-bedding.svg' },
+  { label: 'Keyboard & Mouse', value: '/images/daily-keyboard.svg' },
+  { label: 'Laptop Stand', value: '/images/daily-laptopstand.svg' },
+  { label: 'Journal & Pen Set', value: '/images/daily-notebook.svg' },
+  { label: 'Yoga Mat', value: '/images/daily-yogamat.svg' },
+  { label: 'Travel Umbrella', value: '/images/daily-umbrella.svg' },
+  { label: 'Dove Soap', value: '/images/brand-soap-dove.svg' },
+  { label: 'Dettol Combo', value: '/images/brand-soap-dettol.svg' },
+  { label: 'Lux / Pears Soap', value: '/images/brand-soap-lux.svg' },
+  { label: 'Shampoo & Conditioner', value: '/images/brand-shampoo.svg' },
+  { label: 'Laundry Detergent', value: '/images/brand-detergent.svg' },
+  { label: 'Breakfast Cereal', value: '/images/brand-food-cereal.svg' },
+  { label: 'Basmati Rice', value: '/images/brand-food-rice.svg' },
+  { label: 'Tea & Ghee', value: '/images/brand-food-tea.svg' },
+  { label: 'Snack Box', value: '/images/brand-food-snacks.svg' },
+  { label: 'Denim Jeans', value: '/images/brand-cloth-jeans.svg' },
+  { label: 'Cotton Polo', value: '/images/brand-cloth-polo.svg' },
+  { label: 'Fleece Hoodie', value: '/images/brand-cloth-hoodie.svg' },
 ];
 
 export const AdminPage: React.FC = () => {
   const {
+    backendMode,
     products,
     categories,
     orders,
@@ -196,10 +225,21 @@ export const AdminPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800]">
-              ShopKart Command Center
-            </p>
-            <h1 className="font-display text-3xl font-extrabold text-white">
+            <div className="flex items-center gap-2.5">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800]">
+                ShopKart Command Center
+              </p>
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                  backendMode === 'supabase'
+                    ? 'bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/30'
+                    : 'bg-white/10 text-slate-300 border border-white/15'
+                }`}
+              >
+                {backendMode === 'supabase' ? 'Supabase Connected' : 'Local Mode (.env pending)'}
+              </span>
+            </div>
+            <h1 className="font-display text-3xl font-extrabold text-white mt-1">
               Admin Dashboard
             </h1>
           </div>

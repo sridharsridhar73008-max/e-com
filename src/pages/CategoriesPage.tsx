@@ -12,7 +12,7 @@ export const CategoriesPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800] mb-2">
             <Layers className="w-3.5 h-3.5" />
-            <span>8 Signature Departments</span>
+            <span>{categories.length} Signature Departments</span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Browse by Category

@@ -23,6 +23,7 @@ export const HomePage: React.FC = () => {
   const navigate = useNavigate();
 
   const [heroSearch, setHeroSearch] = useState('');
+  const [dailyFilter, setDailyFilter] = useState<string>('all');
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(14 * 3600 + 28 * 60 + 42);
 
@@ -38,6 +39,17 @@ export const HomePage: React.FC = () => {
   const secs = String(secondsLeft % 60).padStart(2, '0');
 
   const featuredProducts = products.filter((p) => p.isFeatured).slice(0, 8);
+  const dailyEssentials = products
+    .filter((p) => {
+      if (!p.isDailyEssential) return false;
+      if (dailyFilter === 'all') return true;
+      if (dailyFilter === 'apparel')
+        return ['mens-fashion', 'womens-fashion', 'shoes'].includes(p.categoryId);
+      if (dailyFilter === 'home-work')
+        return ['home-appliances', 'office-stationery', 'accessories'].includes(p.categoryId);
+      return p.categoryId === dailyFilter;
+    })
+    .slice(0, 12);
   const trendingProducts = products.filter((p) => p.isTrending).slice(0, 4);
   const specialOffers = products
     .filter((p) => p.isSpecialOffer || p.discountPercent >= 20)
@@ -72,8 +84,8 @@ export const HomePage: React.FC = () => {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-lg">
-                Curated fashion, flagship electronics, precision horology, and modern home
-                essentials at your fingertips.
+                Everyday daily-life essentials, groceries, kitchenware, personal care, fashion,
+                and flagship electronics at your fingertips.
               </p>
 
               <form
@@ -86,7 +98,7 @@ export const HomePage: React.FC = () => {
                     type="text"
                     value={heroSearch}
                     onChange={(e) => setHeroSearch(e.target.value)}
-                    placeholder="Search fashion, mobiles, watches..."
+                    placeholder="Search groceries, kitchen, phones, fashion..."
                     className="w-full py-2 text-sm text-[#0B1120] placeholder:text-slate-400 bg-transparent outline-none"
                   />
                 </div>
@@ -171,7 +183,7 @@ export const HomePage: React.FC = () => {
               Departments
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Explore Our 8 Signature Categories
+              Explore All {categories.length} Daily & Flagship Categories
             </h2>
           </div>
           <Link
@@ -242,6 +254,49 @@ export const HomePage: React.FC = () => {
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 3B. EVERYDAY DAILY-LIFE ESSENTIALS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800] mb-2">
+              Everyday Living
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Daily Life Essentials
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {[
+              { id: 'all', label: 'All Daily Items' },
+              { id: 'personal-care', label: 'Soaps & Care' },
+              { id: 'groceries-pantry', label: 'Food & Groceries' },
+              { id: 'apparel', label: 'Clothes & Shoes' },
+              { id: 'kitchen-dining', label: 'Kitchen & Dining' },
+              { id: 'home-work', label: 'Home & Work' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setDailyFilter(tab.id)}
+                className={`px-3.5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                  dailyFilter === tab.id
+                    ? 'bg-[#F5B800] text-[#0B1120]'
+                    : 'bg-[#111C33] border border-white/10 text-slate-300 hover:border-[#F5B800]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          {dailyEssentials.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
       </section>
 
@@ -322,7 +377,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. SPECIAL OFFERS & DISCOUNTS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="rounded-3xl bg-gradient-to-br from-[#111C33] via-[#0F182D] to-[#1A2B4B] text-white p-7 sm:p-10 lg:p-12 overflow-hidden relative mb-10 shadow-2xl border border-[#F5B800]/30">
           <div className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-[#F5B800]/15 blur-3xl pointer-events-none" />
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -399,6 +454,40 @@ export const HomePage: React.FC = () => {
           {specialOffers.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
+        </div>
+      </section>
+
+      {/* 5B. A TO Z PRODUCT DIRECTORY INDEX */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div className="rounded-3xl bg-[#111C33] border border-white/10 p-6 sm:p-8 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F5B800]">
+                Complete Catalog Index
+              </p>
+              <h2 className="font-display text-2xl font-extrabold text-white mt-1">
+                Browse A to Z Products ({products.length} Items)
+              </h2>
+            </div>
+            <Link
+              to="/shop"
+              className="px-5 py-2.5 rounded-full bg-[#F5B800] hover:bg-[#FACC15] text-[#0B1120] text-xs font-extrabold inline-flex items-center gap-1.5 w-fit transition-colors"
+            >
+              View Full A–Z Catalog
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((letter) => (
+              <Link
+                key={letter}
+                to={`/shop?letter=${letter}`}
+                className="w-9 h-9 rounded-xl bg-[#0B1120] border border-white/10 hover:border-[#F5B800] hover:bg-[#F5B800] text-white hover:text-[#0B1120] text-xs font-extrabold flex items-center justify-center transition-all"
+              >
+                {letter}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

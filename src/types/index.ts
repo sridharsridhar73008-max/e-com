@@ -6,7 +6,11 @@ export type CategoryId =
   | 'shoes'
   | 'watches'
   | 'home-appliances'
-  | 'accessories';
+  | 'accessories'
+  | 'kitchen-dining'
+  | 'personal-care'
+  | 'groceries-pantry'
+  | 'office-stationery';
 
 export interface Category {
   id: CategoryId;
@@ -53,12 +57,13 @@ export interface Product {
   isFeatured?: boolean;
   isTrending?: boolean;
   isSpecialOffer?: boolean;
+  isDailyEssential?: boolean;
   badge?: string;
   reviews: ProductReview[];
 }
 
 export interface CartItem {
-  key: string; // productId + color + size
+  key: string;
   productId: string;
   name: string;
   brand: string;
